@@ -1,0 +1,90 @@
+<header>
+  <div class="container">
+    <h1 class="logo">On-Demand-Tutor</h1>
+    <nav>
+      <ul>
+        <li><a href="home">Trang chủ</a></li>
+        <li><a routerLink="/find">Tìm gia sư</a></li>
+        <li><a href="about">Về chúng tôi</a></li>
+        <li><a href="contact">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="login-page">
+  <div class="auth-container">
+    <h2>Login</h2>
+    
+    <form (ngSubmit)="onSubmit($event)">
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+      
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+      
+
+      
+      <input 
+        type="email" 
+        placeholder="Email" 
+        [(ngModel)]="email"
+        name="email"
+        required
+        [disabled]="isLoading"
+        (input)="clearMessages()">
+      
+      <input 
+        type="password" 
+        placeholder="Mật khẩu" 
+        [(ngModel)]="password"
+        name="password"
+        required
+        [disabled]="isLoading"
+        (input)="clearMessages()">
+      
+      <button 
+        type="submit" 
+        [class.loading]="isLoading">
+        <span *ngIf="!isLoading">Login</span>
+        <span *ngIf="isLoading" class="loading-text">
+          <span class="spinner"></span>
+          Đang xử lý...
+        </span>
+      </button>
+      
+      <p>Chưa có tài khoản? <a href="/register">Đăng ký ngay</a></p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-column">
+      <h1 class="logo">On-Demand-Tutor</h1>
+      <p>Nền tảng kết nối gia sư và học viên hàng đầu Việt Nam.<br/>
+        Chúng tôi cam kết mang đến trải nghiệm học tập tốt nhất cho bạn.</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Giới thiệu</h4>
+      <a href="#">Giới thiệu về chúng tôi</a>
+      <a href="#">Liên hệ với chúng tôi</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Chính sách & Điều khoản</h4>
+      <a href="#">Chính sách về quyền riêng tư</a>
+      <a href="#">Điều khoản</a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-bottom">
+    <div class="logo">&copy; 2025 On-Demand-Tutor, Inc.</div>
+    <div class="language">🌐 Tiếng Việt</div>
+  </div>
+</footer>
